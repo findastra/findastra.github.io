@@ -1,0 +1,51 @@
+/* An immersive portfolio entrance. Color stays in Astra's project-art star window. */
+.fa-entrance { --fa-white: #f4f2ed; --fa-gray: #b3b2b8; box-sizing: border-box; position: fixed; inset: var(--fa-top,0px) 0 0; width: 100%; height: calc(100dvh - var(--fa-top,0px)); max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #09090c; color: var(--fa-white); font-family: Inter,Arial,sans-serif; overflow: auto; overscroll-behavior: contain; }
+.fa-entrance::backdrop { background: transparent; }
+.fa-entrance *, .fa-entrance *::before, .fa-entrance *::after { box-sizing: border-box; }
+.fa-shell { min-height: 100%; position: relative; isolation: isolate; display: flex; flex-direction: column; padding: 0 clamp(22px,5vw,90px); overflow: hidden; background: radial-gradient(ellipse at 75% 45%,#27262d55,transparent 55%); }
+.fa-sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.fa-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 27px 0; border-bottom: 1px solid #ffffff25; }
+.fa-wordmark { font: 600 18px 'JetBrains Mono',monospace; letter-spacing: -.06em; white-space: nowrap; }
+.fa-controls { display: flex; align-items: center; gap: 22px; }
+.fa-entrance button { cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; min-height: 44px; }
+.fa-entrance button:focus-visible { outline: 2px solid #fff; outline-offset: 7px; }
+.fa-control,.fa-close { background: none; border: none; color: #b3b2b8; padding: 12px 0; font: 400 14px 'JetBrains Mono',monospace !important; }
+.fa-close { color: #fff; }
+.fa-control:hover,.fa-close:hover { color: #fff; }
+.fa-control:disabled { cursor: default; }
+.fa-stage { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; flex: 1; width: 100%; min-height: 540px; padding: 44px 0 28px; }
+.fa-copy { position: relative; z-index: 2; padding: 20px 0; max-width: 610px; }
+.fa-eyebrow { font: 400 12px/1.6 'JetBrains Mono',monospace; text-transform: uppercase; letter-spacing: .12em; color: #b8b7c0; max-width: 380px; margin: 0 0 29px; }
+.fa-title { font-family: Inter,Arial,sans-serif; font-size: clamp(58px,7.2vw,120px); font-weight: 500; line-height: .98; letter-spacing: -.075em; margin: 0 0 30px; color: #f4f2ed; text-shadow: none; }
+.fa-title span,.fa-title em { display: block; }
+.fa-title em { font-family: Georgia,'Times New Roman',serif; font-weight: 400; letter-spacing: -.06em; line-height: 1.11; }
+.fa-description { font-size: clamp(17px,1.5vw,21px); line-height: 1.55; max-width: 405px; margin: 0 0 13px; color: #eeedf2; text-wrap: pretty; }
+.fa-note { color: var(--fa-gray); font-size: 14px; line-height: 1.65; max-width: 390px; margin: 0 0 30px; text-wrap: pretty; }
+.fa-primary { border: 1px solid #f4f2ed; color: #111116; background: #f4f2ed; border-radius: 2px; padding: 16px 24px; font-size: 14px; font-weight: 600; transition: background .2s,color .2s; min-height: 49px; }
+.fa-primary:hover { background: #09090c; color: #fff; }
+.fa-art { position: relative; display: flex; align-items: center; justify-content: center; margin: 0; min-width: 0; aspect-ratio: 1; }
+.fa-star-button { position: relative; z-index: 1; display: block; background: transparent; border: 0; width: 94%; padding: 0; transform: rotate(7deg); filter: drop-shadow(0 0 48px #ffffff0d); animation: fa-drift 14s ease-in-out infinite alternate; }
+.fa-window { display: block; width: 100%; height: auto; overflow: visible; }
+.fa-window image { transition: opacity .35s; }
+.fa-star-button:hover { filter: drop-shadow(0 0 60px #ffffff24); }
+.fa-orbit { position: absolute; inset: -4%; pointer-events: none; }
+.fa-ring { position: absolute; display: block; border: 1px solid #ffffff21; border-radius: 50%; inset: 4%; transform: rotate(-29deg) scaleY(.58); }
+.fa-ring-1 { inset: -5%; transform: rotate(31deg) scaleY(.62); border-style: dashed; opacity: .6; }
+.fa-ring-2 { inset: 18%; transform: rotate(-29deg) scaleY(1.4); border-color: #ffffff12; }
+.fa-marker { position: absolute; top: 17%; right: 2%; color: #fff; font: 36px/1 Georgia,serif; text-shadow: 0 0 25px #fff8; }
+.fa-caption { position: absolute; width: 100%; bottom: -4%; text-align: center; font: 400 11px/1.5 'JetBrains Mono',monospace; color: #aaa9b1; }
+.fa-rail { display: flex; border-top: 1px solid #ffffff30; margin-top: 30px; width: 100%; }
+.fa-chapter { display: flex; align-items: center; gap: 13px; width: 20%; border: 0; border-top: 2px solid transparent; margin-top: -1px; background: transparent; color: #939199; padding: 25px 10px 23px; text-align: left; font-size: 14px; transition: border-color .3s,color .3s; }
+.fa-chapter[aria-pressed=true] { border-top-color: #eeedf2; color: #fff; }
+.fa-chapter:hover { color: #fff; }
+.fa-nav-star { font-size: 16px; opacity: .5; }
+.fa-chapter[aria-pressed=true] .fa-nav-star { opacity: 1; text-shadow: 0 0 16px #fff; }
+.fa-footer { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0 24px; font: 400 11px/1.7 'JetBrains Mono',monospace; color: #8c8a93; }
+.fa-path { min-width: 160px; }
+.fa-signature { white-space: nowrap; }
+.fa-still *, .fa-still *::before, .fa-still *::after { animation: none !important; transition: none !important; }
+@keyframes fa-drift { from { transform: translateY(-5px) rotate(4deg); } to { transform: translateY(7px) rotate(9deg); } }
+@media (min-width:1500px) { .fa-stage { max-width: 1450px; align-self: center; } }
+@media (max-width:1000px) { .fa-stage { min-height: 480px; } .fa-title { font-size: clamp(54px,7.7vw,85px); } .fa-description { font-size: 17px; max-width: 335px; } .fa-note { max-width: 315px; } .fa-controls { gap: 17px; } .fa-tag { display: none; } }
+@media (max-width:719px) { .fa-shell { padding: 0 23px; } .fa-header { padding: 16px 0 7px; gap: 8px; flex-wrap: wrap; } .fa-wordmark { font-size: 16px; flex-basis: 100%; } .fa-controls { gap: 14px; width: 100%; justify-content: space-between; } .fa-stage { display: flex; flex-direction: column; min-height: 0; padding: 25px 0 0; } .fa-copy { width: 100%; padding: 0; max-width: none; } .fa-eyebrow { margin-bottom: 19px; font-size: 12px; } .fa-title { font-size: clamp(55px,12vw,86px); margin-bottom: 22px; } .fa-description { max-width: 100%; font-size: 17px; } .fa-note { max-width: 100%; font-size: 14px; margin-bottom: 23px; } .fa-art { width: min(85%,330px); margin: 10px auto 22px; order: 2; } .fa-caption { bottom: -4%; font-size: 11px; } .fa-star-button { width: 96%; } .fa-rail { margin-top: 24px; } .fa-chapter { padding: 19px 0; justify-content: center; font-size: 14px; } .fa-nav-star { display: none; } .fa-footer { font-size: 11px; padding-bottom: 18px; } .fa-path { min-width: 0; } }
+@media (prefers-reduced-motion:reduce) { .fa-entrance *, .fa-entrance *::before, .fa-entrance *::after { animation: none !important; transition: none !important; } }
