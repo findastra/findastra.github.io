@@ -32,13 +32,13 @@
   #rabbit-lane canvas{display:block}
   #burst{position:fixed;inset:0;z-index:50;pointer-events:none}
   #scans{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);left:0;right:0;margin:0;text-align:center;
-    font-family:'Press Start 2P',ui-monospace,monospace;color:#ff1f1f;font-size:clamp(12px,3.6vw,18px);line-height:1.6;
-    letter-spacing:.08em;text-shadow:0 0 6px rgba(255,31,31,.55);font-variant-numeric:tabular-nums;pointer-events:none}
-  #scans b{display:block;font-weight:400;font-size:2.4em;line-height:1.25}
+    font-family:'Press Start 2P',ui-monospace,monospace;color:#a10000;font-size:clamp(8px,2.9vw,16px);line-height:1;
+    white-space:nowrap;letter-spacing:.02em;text-shadow:0 0 6px rgba(161,0,0,.6);font-variant-numeric:tabular-nums;pointer-events:none}
+  #scans b{font-weight:400}
 </style>
 </head>
 <body>
-  <p id="scans" aria-live="polite"><b id="scan-count">----</b>followed the white rabbit</p>
+  <p id="scans" aria-live="polite"><b id="scan-count">----</b> followed the white rabbit</p>
   <div id="rabbit-lane"></div>
 <script>
 (function(){
