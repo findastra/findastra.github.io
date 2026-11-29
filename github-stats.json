@@ -1,52 +1,17 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "user": "findastra",
  "repos": {
-  "total": 118,
-  "public": 35,
+  "total": 121,
+  "public": 38,
   "private": 83,
   "privateAsOf": "2026-10-29"
  },
  "contributions": {
-  "lastYear": 6801,
-  "streak": 3,
+  "lastYear": 6904,
+  "streak": 5,
   "bestStreak": 50,
   "days": [
-   {
-    "date": "2025-11-23",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-11-24",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-11-25",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-11-26",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-11-27",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-11-28",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-11-29",
-    "count": 0,
-    "level": 0
-   },
    {
     "date": "2025-11-30",
     "count": 0,
@@ -1614,7 +1579,7 @@
    },
    {
     "date": "2026-10-09",
-    "count": 144,
+    "count": 141,
     "level": 2
    },
    {
@@ -1824,7 +1789,7 @@
    },
    {
     "date": "2026-11-20",
-    "count": 298,
+    "count": 301,
     "level": 4
    },
    {
@@ -1859,13 +1824,18 @@
    },
    {
     "date": "2026-11-27",
-    "count": 101,
+    "count": 115,
     "level": 2
    },
    {
     "date": "2026-11-28",
-    "count": 0,
-    "level": 0
+    "count": 79,
+    "level": 1
+   },
+   {
+    "date": "2026-11-29",
+    "count": 10,
+    "level": 1
    }
   ]
  }
