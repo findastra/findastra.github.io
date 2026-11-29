@@ -9,6 +9,7 @@
 <!--
   QR Code White Rabbit — copy of the Ghost in the Walls rabbit page for the "follow the white rabbit" QR stickers,
   plus a scan counter in red pixel type at the top. By Astra. Built with Claude Opus 5.5 (claude-opus-5-5), 2026-11-28.
+  Open it once with ?me (findastra.github.io/qr-code-white-rabbit/?me) and that browser is never counted.
   Counter: abacus.jasoncameron.dev (free, no account; key findastra.github.io/qr-code-white-rabbit). Each browser counts
   once (localStorage); a repeat visit only reads the number. Nothing about the visitor is stored here.
   ---- original notes follow ----
@@ -44,7 +45,12 @@
   // Scan counter (2026-11-28). Counts each browser once; later visits only read the total.
   const BASE = 'https://abacus.jasoncameron.dev', NS = 'findastra.github.io', KEY = 'qr-code-white-rabbit';
   const out = document.getElementById('scan-count'); if (!out) return;
-  let seen = false; try { seen = localStorage.getItem('qr-white-rabbit-counted') === '1'; } catch (e) {}
+  // Astra's own browsers: open this page once with ?me and that browser never counts again (only reads the total).
+  let seen = false;
+  try {
+    if (new URLSearchParams(location.search).has('me')) localStorage.setItem('qr-white-rabbit-counted', '1');
+    seen = localStorage.getItem('qr-white-rabbit-counted') === '1';
+  } catch (e) {}
   fetch(BASE + (seen ? '/get/' : '/hit/') + NS + '/' + KEY, { cache: 'no-store' })
     .then((r) => r.ok ? r.json() : Promise.reject(r.status))
     .then((d) => {
