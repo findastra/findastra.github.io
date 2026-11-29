@@ -5,13 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Follow the White Rabbit</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
 <!--
-  QR Code White Rabbit — copy of the Ghost in the Walls rabbit page for the "follow the white rabbit" QR stickers,
-  plus a scan counter in red pixel type at the top. By Astra. Built with Claude Opus 5.5 (claude-opus-5-5), 2026-11-28.
-  Open it once with ?me (findastra.github.io/qr-code-white-rabbit/?me) and that browser is never counted.
-  Counter: abacus.jasoncameron.dev (free, no account; key findastra.github.io/qr-code-white-rabbit). Each browser counts
-  once (localStorage); a repeat visit only reads the number. Nothing about the visitor is stored here.
+  "follow the white rabbit" QR sticker -> THIS page -> catch the rabbit -> Ghost Protocol.
+  Copy of ghost-in-the-walls/ (no tracker). By Astra. Built with Claude Opus 5.5 (claude-opus-5-5), 2026-11-28.
   ---- original notes follow ----
   Ghost in the Walls — the rabbit page (step 2 of the portal)
   By Astra. · 2026-11-20 · the address the WiFi portal opens
@@ -31,36 +27,10 @@
   #rabbit-lane .rabbit-grid{position:absolute;left:0;bottom:0;margin:0;padding:0;border:0;background:transparent}
   #rabbit-lane canvas{display:block}
   #burst{position:fixed;inset:0;z-index:50;pointer-events:none}
-  #scans{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);left:0;right:0;margin:0;text-align:center;
-    font-family:'Press Start 2P',ui-monospace,monospace;color:#ff1f1f;font-size:clamp(12px,3.6vw,18px);line-height:1.6;
-    letter-spacing:.08em;text-shadow:0 0 6px rgba(255,31,31,.55);font-variant-numeric:tabular-nums;pointer-events:none}
-  #scans b{display:block;font-weight:400;font-size:2.4em;line-height:1.25}
 </style>
 </head>
 <body>
-  <p id="scans" aria-live="polite"><b id="scan-count">----</b>followed the white rabbit</p>
   <div id="rabbit-lane"></div>
-<script>
-(function(){
-  // Scan counter (2026-11-28). Counts each browser once; later visits only read the total.
-  const BASE = 'https://abacus.jasoncameron.dev', NS = 'findastra.github.io', KEY = 'qr-code-white-rabbit';
-  const out = document.getElementById('scan-count'); if (!out) return;
-  // Astra's own browsers: open this page once with ?me and that browser never counts again (only reads the total).
-  let seen = false;
-  try {
-    if (new URLSearchParams(location.search).has('me')) localStorage.setItem('qr-white-rabbit-counted', '1');
-    seen = localStorage.getItem('qr-white-rabbit-counted') === '1';
-  } catch (e) {}
-  fetch(BASE + (seen ? '/get/' : '/hit/') + NS + '/' + KEY, { cache: 'no-store' })
-    .then((r) => r.ok ? r.json() : Promise.reject(r.status))
-    .then((d) => {
-      if (typeof d.value !== 'number') return;
-      out.textContent = String(d.value).padStart(4, '0');
-      if (!seen) { try { localStorage.setItem('qr-white-rabbit-counted', '1'); } catch (e) {} }
-    })
-    .catch(() => { out.textContent = '----'; });
-})();
-</script>
 
 <script>
 (function(){
