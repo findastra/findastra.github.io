@@ -1,7 +1,7 @@
 {
  "tool": "github-aquarium-v1.0-project-image-generator-v1.0",
  "owner": "findastra",
- "generated": "2026-11-29T05:31:21.049Z",
+ "generated": "2026-11-29T05:41:42.272Z",
  "repos": [
   {
    "name": "ai-doghouse",
@@ -2678,15 +2678,38 @@
    "name": "rscii-art-generator",
    "description": "",
    "language": "JavaScript",
-   "pushed_at": "2026-11-29T05:30:10Z",
+   "pushed_at": "2026-11-29T05:41:27Z",
    "homepage": "https://findastra.github.io/rscii-art-generator/",
    "creative": true,
-   "images": [],
-   "screenshot": "rscii-art-generator-site-20261129.png",
+   "images": [
+    {
+     "path": "docs/images/rscii-poppy-moonlit-20261128.png",
+     "url": "https://raw.githubusercontent.com/findastra/rscii-art-generator/main/docs/images/rscii-poppy-moonlit-20261128.png",
+     "size": 257900,
+     "score": 108,
+     "why": [
+      "shown in the README",
+      "docs/images",
+      "size"
+     ]
+    },
+    {
+     "path": "docs/images/rscii-poppy-shh-20261128.png",
+     "url": "https://raw.githubusercontent.com/findastra/rscii-art-generator/main/docs/images/rscii-poppy-shh-20261128.png",
+     "size": 228447,
+     "score": 107,
+     "why": [
+      "shown in the README",
+      "docs/images",
+      "size"
+     ]
+    }
+   ],
+   "screenshot": null,
    "pages": [],
    "a55": {
-    "status": "missing",
-    "note": "No real picture committed in the repo (pet art and icons do not count). 1 screenshot(s) ready to add."
+    "status": "too-few",
+    "note": "Creative project with 2 committed picture(s); A55 asks for at least three, including in-world or 3D views."
    }
   }
  ]
