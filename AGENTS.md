@@ -45,6 +45,12 @@ Astra's portfolio, served at <https://findastra.github.io>. **Portfolio Puffer**
 | `sitemap.xml`, `robots.txt` | The list of pages search engines read, and the file that points them to it (Astra, 2026-11-21, Portfolio Puffer's **seo-toolkit**). Written by `node scripts/portfolio-puffer-seo-sweep-20261120.mjs --out <this repo>` in astras-pet-os from its page list (`apps/portfolio-puffer-seo-pages-20261120.json`): every project page under findastra.github.io that answers. Regenerate; never hand-edit. The OpenAI IPO guide and the weekly digest are in (2026-11-21); the Anthropic IPO guide stays out because it has her own investment numbers, and Ghost in the Walls and the drafts stay out until Astra adds them. |
 | See-through copies (2026-10-29) | Three pictures here are edited copies of pictures that live in other repos, made so they sit see-through on the Polaroids. Everything else still loads live from its own repo, so updating a project there shows here with no change. These three do **not** follow their original: if the original changes, remake the copy. `art/worlds/rainbow-maker-still-clear-20261029.png` is the-rainbow-maker `Art/rainbow-maker/rainbow-maker-still-20261022.png` with its flat gray background cut away. `art/projects/galaxies/anthropic-galaxy.png` and `openai-galaxy.png` are `public/galaxy.png` from findastra-discord-presence's two apps, their black turned into see-through with the color kept (alpha = (brightest channel)^1.9 × 1.7, color divided back out, saturation × 1.2), at the full 1024 px; `cyber.js` (`GALAXY`, `ownGalaxy`) swaps them in for those exact two URLs only. |
 
+## Printed QR stickers (Astra, 2026-11-28: "I already printed them")
+- `qr-code-white-rabbit/` is the address printed in the **follow the white rabbit** QR sticker (rabbit, catch it, Ghost Protocol).
+  `qr-code-i-dare-you/` is in the first **i dare you** prints and forwards to `findastra.github.io/i-dare-you/`.
+  Never rename, move or delete either folder or its `index.html`. Edit the page content freely; the stickers follow it.
+  The project and its QR images live in [findastra/i-dare-you](https://github.com/findastra/i-dare-you).
+
 ## Rules
 - Static, no build, no dependencies besides Google Fonts. Pages serves `main` as is, through the Pages workflow (`.github/workflows/pages-deploy-20261113.yml`), whose one change is Spoonfed's key in its page.
 - Only the projects section and the hero portrait carry color (Astra, 2026-10-17 and 2026-10-18). The portrait's own colors
