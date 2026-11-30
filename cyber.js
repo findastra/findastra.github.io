@@ -463,6 +463,11 @@
     if (!spray) {
       const cv = el('canvas', 'rainbow-spray'); cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
       const x = cv.getContext('2d'), dots = [], sources = new Set(), stamps = new Map();
+      // speed (2026-11-30): it used to measure its picture and clear the whole window every frame, forever, even far from the
+      // Rainbow Maker; now it watches whether its picture is on screen and sleeps while nothing is flying, and looks the same
+      let running = false;
+      const seen = new IntersectionObserver((es) => { for (const e of es) for (const s of sources) if (s.photo === e.target) s.vis = e.isIntersecting; wake(); });
+      const wake = () => { if (!running && [...sources].some((s) => s.vis)) { running = true; last = 0; requestAnimationFrame(tick); } };
       const stamp = (hue) => {
         if (stamps.has(hue)) return stamps.get(hue);
         const k = el('canvas'); k.width = k.height = 32; const g = k.getContext('2d'), q = 3.5;
@@ -472,13 +477,13 @@
       const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; x.setTransform(d, 0, 0, d, 0, 0); };
       fit(); addEventListener('resize', fit);
       let last = 0;
-      (function tick(t) {
-        requestAnimationFrame(tick);
+      function tick(t) {
         const dt = Math.min(50, t - last || 16); last = t;
         x.clearRect(0, 0, innerWidth, innerHeight);
         if (!reduced) for (const s of sources) {
           // a picture redrawn away (the section was drawn again) stops; while it was left in, it sprayed from the corner
-          if (!s.photo.isConnected) { sources.delete(s); continue; }
+          if (!s.photo.isConnected) { sources.delete(s); seen.unobserve(s.photo); continue; }
+          if (!s.vis) continue;
           const r = s.photo.getBoundingClientRect();
           if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
           // from a ring round the machine, outside it, so the crystals turning inside stay clear (Astra, 2026-10-29: "the way
@@ -504,8 +509,9 @@
           x.drawImage(stamp(p.hue), p.x - sz, p.y - sz, sz * 2, sz * 2);
         }
         x.globalAlpha = 1;
-      })(0);
-      spray = { add: (photo, from) => sources.add({ photo, from }) };
+        if (dots.length || [...sources].some((s) => s.vis)) requestAnimationFrame(tick); else running = false;
+      }
+      spray = { add: (photo, from) => { sources.add({ photo, from, vis: false }); seen.observe(photo); } };
     }
     spray.add(photo, from);
   };
@@ -672,7 +678,7 @@
         // a bare page is cropped to its picture (Astra, 2026-10-27: the Mini Model without its title and key); on the live site it
         // shares this site's address, so its panel is hidden outright too
         if (p.type === 'frame') {
-          const f = el('iframe', p.bare ? 'live bare' : 'live'); f.title = p.cap;
+          const f = el('iframe', p.bare ? 'live bare' : 'live'); f.title = p.cap; f.loading = 'lazy'; // speed (2026-11-30): loads as it nears the screen
           // view: the page drawn this many times the photo's size and shrunk to fit, so a page that keeps its panels a fixed
           // size gives its picture more room (the System Map's sphere, Astra 2026-10-29)
           if (p.view) f.style.setProperty('--view', p.view);
@@ -1934,8 +1940,12 @@
   // a palette's middle color, the one the rabbit wears
   const furOf = (pal) => (pal.white ? '#ffffff' : `hsl(${(pal.from + pal.span / 2) % 360} 100% 62%)`);
   let palette = 0;
+  // speed (2026-11-30): the rain is only drawn while it is on screen; it picks up where it was when you scroll back
+  let rainSeen = true;
+  new IntersectionObserver((es) => { rainSeen = es[0].isIntersecting; }).observe(cv);
   (function rain() {
     if (reduced) return;
+    if (!rainSeen || document.hidden) { setTimeout(() => requestAnimationFrame(rain), 250); return; }
     cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0, 0, 0, .14)'; cx.fillRect(0, 0, cv.width, cv.height);
     cx.globalCompositeOperation = 'source-over';
     cx.font = '14px "JetBrains Mono", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif'; cx.textAlign = 'center';
@@ -1961,9 +1971,14 @@
   (() => {
     const marks = [...document.querySelectorAll('.floors a')], secs = marks.map((a) => $(a.dataset.f));
     let asked = -1; // a floor clicked, until the visitor scrolls on their own
+    // speed (2026-11-30): worked out at most once a frame, and the page's color changed only when the floor does, since
+    // changing it restyles every sparkle on the page
+    let litAt = -1, queued = 0;
+    const onScrollSoon = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; onScroll(); }); };
     function onScroll() {
       let at = asked;
       if (at < 0) { at = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= Math.min(90, innerHeight * .15)) at = i; }); }
+      if (at === litAt) return; litAt = at;
       marks.forEach((a, i) => { a.classList.toggle('on', i === at); if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
       // both rails' sparkles take this floor's color (Astra, 2026-10-29); where they sit is the scroll bar's job, below
       document.documentElement.style.setProperty('--now', getComputedStyle(marks[at]).getPropertyValue('--c').trim());
@@ -1977,7 +1992,7 @@
     addEventListener('wheel', release, { passive: true }); addEventListener('touchstart', release, { passive: true });
     addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) release(); });
     addEventListener('pointerdown', (e) => { if (!e.target.closest('#pole')) release(); }, { passive: true });
-    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+    addEventListener('scroll', onScrollSoon, { passive: true }); addEventListener('resize', onScrollSoon); onScroll();
   })();
 
   // ---------- the terminal's paired lights, as on the pet program pages (astras-pet-os pet-program-page-20261018.js): left
@@ -2038,13 +2053,19 @@
       for (let i = 1; i < k.length; i++) if (v <= k[i][from]) { const a = k[i - 1], b = k[i], span = b[from] - a[from]; return span ? a[to] + (b[to] - a[to]) * (v - a[from]) / span : b[to]; }
       return k[k.length - 1][to];
     };
-    const place = () => { bead.style.top = lerp(knots(), scrollY, 's', 'y') + 'px'; };
+    // speed (2026-11-30): the stops are measured once and again only when the page or window changes size; placing the
+    // sparkle happens at most once a frame
+    let cached = null, queued = 0;
+    const stops = () => cached || (cached = knots());
+    const fresh = () => { cached = null; placeSoon(); };
+    const place = () => { bead.style.top = lerp(stops(), scrollY, 's', 'y') + 'px'; };
+    const placeSoon = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; place(); }); };
     let grab = 0; // where on the sparkle it was taken hold of, so it does not jump under the pointer
-    const to = (y) => scrollTo({ top: lerp(knots(), y - pole.getBoundingClientRect().top - grab, 'y', 's'), behavior: 'instant' });
+    const to = (y) => scrollTo({ top: lerp(stops(), y - pole.getBoundingClientRect().top - grab, 'y', 's'), behavior: 'instant' });
     bead.addEventListener('pointerdown', (e) => { grab = e.clientY - bead.getBoundingClientRect().top; bead.setPointerCapture(e.pointerId); bead.classList.add('held'); e.preventDefault(); });
     bead.addEventListener('pointermove', (e) => { if (bead.classList.contains('held')) to(e.clientY); });
     for (const t of ['pointerup', 'pointercancel']) bead.addEventListener(t, () => bead.classList.remove('held'));
-    addEventListener('scroll', place, { passive: true }); addEventListener('resize', place); new ResizeObserver(place).observe(document.body); place();
+    addEventListener('scroll', placeSoon, { passive: true }); addEventListener('resize', fresh); new ResizeObserver(fresh).observe(document.body); place();
   })();
 
   // ---------- the rabbit: a small pixel bunny that hops along the bottom of the introduction ----------
@@ -2174,5 +2195,15 @@
       event.preventDefault(); caught();
     }, true);
     if (!reduced) schedule(1200);
+  })();
+  // ---------- speed (2026-11-30): sparkles off screen hold still. Every sparkle twinkles and drifts through the hues with CSS;
+  // the browser kept redrawing all of them, a thousand or more, wherever they were. Each sparkle group is watched, and one that
+  // is off screen is paused (.offscreen in cyber.css) until it comes back. On screen they look exactly as before ----------
+  (() => {
+    if (!('IntersectionObserver' in window)) return;
+    const watched = new WeakSet();
+    const io = new IntersectionObserver((es) => { for (const e of es) e.target.classList.toggle('offscreen', !e.isIntersecting); }, { rootMargin: '200px 0px' });
+    const scan = () => { for (const s of document.querySelectorAll('.sparkles')) if (!watched.has(s)) { watched.add(s); io.observe(s); } };
+    scan(); setInterval(scan, 2000);
   })();
 })();

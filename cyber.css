@@ -349,6 +349,9 @@ body.unmasked .block h2 { color: #050505; -webkit-text-stroke: 0; background: no
 }
 /* each one fades all the way out between twinkles, so they come and go instead of staying put (Astra, 2026-10-29) */
 @keyframes twinkle { 0%, 100% { transform: scale(.2) rotate(0deg); opacity: 0; } 50% { transform: scale(1.15) rotate(45deg); opacity: 1; } }
+/* speed (2026-11-30): sparkles that are off screen hold still until they come back into view (cyber.js, offscreenSparkles),
+   so the browser is not redrawing a thousand twinkles nobody can see. On screen nothing changes */
+.sparkles.offscreen, .sparkles.offscreen i { animation-play-state: paused; }
 
 /* the pet windows: fat stars */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 0 22px; margin-top: 26px; }

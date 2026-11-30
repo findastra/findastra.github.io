@@ -10,6 +10,13 @@
     get(k, fallback) { try { const v = localStorage.getItem(k); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   };
+  // speed (2026-11-30): whether a canvas is on screen (or nearly), so a game that nobody can see stops redrawing itself every
+  // frame; it carries on from where it was when it comes back into view
+  const onScreen = (node) => {
+    const v = { now: true };
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { v.now = es[0].isIntersecting; }, { rootMargin: '150px 0px' }).observe(node);
+    return () => v.now && !document.hidden;
+  };
   // a canvas drawn at the screen's pixel density; returns its size in CSS pixels
   const fit = (cv) => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.max(1, r.width * d); cv.height = Math.max(1, r.height * d); cv.getContext('2d').setTransform(d, 0, 0, d, 0, 0); return r; };
 
@@ -637,9 +644,11 @@
       cx.globalAlpha = 1;
       if (!reduced) hue = (hue + .6) % 360;
     }
+    const domeSeen = onScreen(cv);
     function frame(t) {
       requestAnimationFrame(frame);
       if (!W) return;
+      if (!broken && !domeSeen()) return; // speed: the dome holds still while it is off screen
       if (!reduced) turn += .003;
       if (broken) { brokenFrame(); sparks(); return; }
       globe();
@@ -800,8 +809,10 @@
       for (const k of Object.keys(SPARK)) { const v = SPARK[k][spark[k]]; $('sp-' + k).textContent = Array.isArray(v) ? v[0] : String(v); }
       store.set('findastra-sparkle', spark);
     }
+    const prevSeen = onScreen(prev);
     (function preview(t) {
       requestAnimationFrame(preview);
+      if (!prevSeen()) return; // speed: drawn only while on screen
       px.fillStyle = '#060606'; px.fillRect(0, 0, 192, 192);
       const hs = hues(), hue = hs[Math.floor(t / 900) % hs.length];
       px.save(); px.globalCompositeOperation = 'lighter'; drawSpark(px, 96, 96, 62, reduced ? 0 : t / 2600, hue, 1); px.restore();
@@ -827,8 +838,10 @@
       on = false; targets = []; $('beatBtn').textContent = 'start set'; if (score > best) { best = score; bB.textContent = best; store.set('findastra-beat-best', best); }
       if (score) { const t = { s: score, d: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) }; top = [...top, t].sort((a, b) => b.s - a.s).slice(0, 5); store.set(TOP_KEY, top); showTop(t); }
     }
+    const catcherSeen = onScreen(bc);
     function loop(now = performance.now()) {
       requestAnimationFrame(loop);
+      if (!on && !pops.length && !catcherSeen()) return; // speed: idle and off screen, nothing to draw
       if (on && targets.some((t) => now >= t.born + t.lifeMs)) {
         targets = []; miss++; combo = 0; bC.textContent = 0;
         if (miss >= 3) end(); else nextTarget(now);
