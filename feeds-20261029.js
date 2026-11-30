@@ -173,5 +173,10 @@
       image.onload = image.onerror = finish; image.src = images.shift();
     }
   }
-  setTimeout(preload, 0);
+  // speed (2026-11-30): the warming starts once the feeds are within a few screens, not while the top of the page is still
+  // loading, so the first screen comes up sooner; the pictures are still cached long before the gallery shows them
+  if ('IntersectionObserver' in window && box) {
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); preload(); } }, { rootMargin: '2500px 0px' });
+    near.observe(box);
+  } else setTimeout(preload, 0);
 })();
