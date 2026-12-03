@@ -18,8 +18,8 @@
 <style>
   *{box-sizing:border-box}
   html,body{height:100%;margin:0}
-  body{background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  #rabbit-lane{position:fixed;left:0;bottom:10px;width:100%;height:70px;pointer-events:none}
+  body{background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #rabbit-lane{position:fixed;left:0;bottom:calc(24px + env(safe-area-inset-bottom, 0px));width:100%;height:70px;pointer-events:none}
   #rabbit-lane .rabbit-grid{position:absolute;left:0;bottom:0;margin:0;padding:0;border:0;background:transparent}
   #rabbit-lane canvas{display:block}
   #burst{position:fixed;inset:0;z-index:50;pointer-events:none}
@@ -58,6 +58,7 @@
   let state = 'sit', n = 0, wait = 3, hop = null, done = false;
   // every 3rd run he stops once, about half a second, partway across (Astra, 2026-11-20)
   let runs = 0, longPause = false, still = false;
+  const trail = [];   // where he was the last ~300 ms, so a tap that lands just behind him still counts
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const top = () => ROWS - H - lift;
 
@@ -115,11 +116,12 @@
     acc += last ? Math.min(200, now - last) : 0; last = now;
     let moved = false;
     while (acc >= STEP) { acc -= STEP; beat(); moved = true; }
+    trail.push([now, x]); while (trail.length && trail[0][0] < now - 300) trail.shift();
     if (x >= cols) return stop();
     if (moved) draw();
     raf = requestAnimationFrame(tick);
   }
-  function run() { if (done) return; if (!visible || document.hidden) return schedule(1000); running = true; runs++; longPause = runs % 3 === 0; acc = 0; last = 0; x = -W; lift = 0; pose = POSES.sit; state = 'sit'; n = 0; wait = 1; if (!raf) raf = requestAnimationFrame(tick); }
+  function run() { if (done) return; if (!visible || document.hidden) return schedule(1000); running = true; runs++; trail.length = 0; longPause = runs % 3 === 0; acc = 0; last = 0; x = -W; lift = 0; pose = POSES.sit; state = 'sit'; n = 0; wait = 1; if (!raf) raf = requestAnimationFrame(tick); }
 
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible && running && !raf && !reduced) raf = requestAnimationFrame(tick); }).observe(lane);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && running && !raf && !reduced) raf = requestAnimationFrame(tick); });
@@ -153,13 +155,21 @@
     requestAnimationFrame(step);
     setTimeout(() => { if (GHOST_PROTOCOL) location.href = GHOST_PROTOCOL; }, 700);
   };
-  button.addEventListener('click', (event) => { if (running && !event.detail) burst(); });
-  document.addEventListener('click', (event) => {
-    if (!running || !event.detail) return;
-    const r = cv.getBoundingClientRect(), col = (event.clientX - r.left) / CELL, row = (event.clientY - r.top) / CELL;
-    if (col < x - 1 || col > x + W + 1 || row < top() - 1 || row > top() + H + 1) return;
-    event.preventDefault(); burst();
-  }, true);
+  // Catch zone (Astra, 2026-12-02: "iPhone is impossible"). He stays just as fast; the target got much bigger:
+  // cells around him (5 px each) - a little behind, a lot ahead (he runs right), and tall, plus anywhere he
+  // was in the last ~300 ms. Taps count on touch-down (pointerdown), not on iOS's later click, which arrived
+  // after he had already hopped away and never reached the page at all on a plain black body.
+  const BEHIND = 8, AHEAD = 14, ABOVE = 10, BELOW = 10;
+  const caught = (cx, cy) => {
+    const r = cv.getBoundingClientRect(), col = (cx - r.left) / CELL, row = (cy - r.top) / CELL;
+    const from = trail.length ? Math.min(trail[0][1], x) : x;
+    return col >= from - BEHIND && col <= x + W + AHEAD && row >= top() - ABOVE && row <= ROWS + BELOW;
+  };
+  const tap = (cx, cy, event) => { if (!running || done || !caught(cx, cy)) return; if (event.cancelable) event.preventDefault(); burst(); };
+  if (window.PointerEvent) document.addEventListener('pointerdown', (e) => tap(e.clientX, e.clientY, e), { capture: true, passive: false });
+  else document.addEventListener('touchstart', (e) => { const t = e.touches[0]; if (t) tap(t.clientX, t.clientY, e); }, { capture: true, passive: false });
+  document.addEventListener('click', (e) => { if (e.detail) tap(e.clientX, e.clientY, e); }, true);
+  button.addEventListener('click', (event) => { if (running && !event.detail) burst(); });   // keyboard
 
   if (!reduced) schedule(900); else draw();
 })();
