@@ -8,7 +8,7 @@ Astra's portfolio, served at <https://findastra.github.io>. **Portfolio Puffer**
 - **This is the one place that connects Audra and Astra** (Astra, 2026-10-07 and 2026-10-17). Everywhere else stays
   Astra-only. Since 2026-10-18 Astra wants her full name in two places only: the hero quote ("Learn to program it, or
   it will program you." — Audra J. Volk) and the Contact section, which lists, word for word as she gave them, Audra J.
-  Volk's chemical engineering email and phone and Astra's email and TikToks. Nothing else personal: no address or
+  Volk's chemical engineering email (phone removed at Astra's request, 2026-12-07) and Astra's email and TikToks. Nothing else personal: no address or
   personal path, and no contact details anywhere else on the page. The hero does not advertise the two names
   (Astra removed "One person. Two names. Both real." and the tagline under it).
 - **Employer pages publish only what Astra has read word for word.** Puffer drafts from LinkedIn and GitHub and proposes
