@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: No tel: links or phone numbers on the site
+      - name: "No tel: links or phone numbers on the site"
         run: |
           hits=$(grep -rnIE 'tel:|\(?\b[0-9]{3}\)?[ .-][0-9]{3}[ .-][0-9]{4}\b' \
             --include='*.html' --include='*.js' --include='*.json' \
