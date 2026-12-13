@@ -1,0 +1,26 @@
+# Fails a pull request (or a push to main) that puts a phone number back on the site.
+# Astra, 2026-12-13: "how many times have i asked to take my phone number off my portfolio website?"
+# Looks at the pages people see (HTML and the scripts and data they load), not at spoonfed/'s built code.
+name: No phone number
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: "No tel: links or phone numbers on the site"
+        run: |
+          hits=$(grep -rnIE 'tel:|\(?\b[0-9]{3}\)?[ .-][0-9]{3}[ .-][0-9]{4}\b' \
+            --include='*.html' --include='*.js' --include='*.json' \
+            --exclude-dir=.git --exclude-dir=spoonfed --exclude-dir=node_modules . || true)
+          if [ -n "$hits" ]; then
+            echo "A phone number or tel: link is on the site. Astra wants no phone number anywhere on it:"
+            echo "$hits" | cut -c1-200
+            exit 1
+          fi
+          echo "No phone number on the site."
