@@ -11,7 +11,8 @@ Astra's portfolio, served at <https://findastra.github.io>. **Portfolio Puffer**
   Volk's chemical engineering email and LinkedIn and Astra's email and TikToks. **No phone number, anywhere on the site,
   ever** (Astra, 2026-12-13: "how many times have i asked to take my phone number off my portfolio website?"; the
   number was removed again that day and the old "email and phone" wording here, which kept bringing it back, was
-  changed). Nothing else personal: no address or personal path, and no contact details anywhere else on the page. The hero does not advertise the two names
+  changed). On 2026-12-15 it was also scrubbed from this repo's history (every commit ID from 2026-10-18 on changed):
+  never push from a clone made before then; re-clone first (`changes/history-scrub-20261215.md`). Nothing else personal: no address or personal path, and no contact details anywhere else on the page. The hero does not advertise the two names
   (Astra removed "One person. Two names. Both real." and the tagline under it).
 - **Employer pages publish only what Astra has read word for word.** Puffer drafts from LinkedIn and GitHub and proposes
   changes to `profile-data.js`; Astra approves each one. No client names or project specifics unless she writes them.
