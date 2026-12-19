@@ -1123,3 +1123,10 @@ body.unmasked .block h2 { color: #050505; -webkit-text-stroke: 0; background: no
 .gh-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 @media (max-width: 900px) { .gh-tiles { grid-template-columns: repeat(3, 1fr); } .gh-legend { margin-left: 0; } }
 @media (max-width: 480px) { .gh { padding: 16px; } .gh-tiles { grid-template-columns: repeat(2, 1fr); } .gh-tiles li:last-child { grid-column: span 2; } }
+
+/* Web & More: projects with no picture yet, one quiet line under the Polaroids (Astra, 2026-12-19: clean up the slop) */
+#web-wip { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: .85rem; color: #9a9a9a; }
+#web-wip[hidden] { display: none; }
+#web-wip .wip-label { color: #bdbdbd; }
+#web-wip .wip-link { color: #e8e8e8; text-decoration: underline; text-underline-offset: 3px; }
+#web-wip .wip-link:hover { color: #fff; }

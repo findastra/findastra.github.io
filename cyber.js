@@ -219,7 +219,9 @@
       track.style.setProperty('--dur', Math.max(45, track.textContent.length * .11) + 's');
     }
     function draw() {
-      fill('tick-updates', updates.slice(0, 22).map((u) => (hidden) => {
+      // at most two lines per project, so one busy repo can't fill the whole bar (Astra, 2026-12-19: clean up the slop)
+      const seen = new Map(), shownUpdates = updates.filter((u) => { const k = u.repos.join('+'); seen.set(k, (seen.get(k) || 0) + 1); return seen.get(k) <= 2; });
+      fill('tick-updates', shownUpdates.slice(0, 22).map((u) => (hidden) => {
         const s = tint(el('span', 'item'), u.repos.join('+'));
         s.append(u.repos.length > 2 ? el('span', 'repo', u.repos.length + ' repos') : repoLink(u.repos[0], u.repos.slice(0, 2).join(' + '), hidden), el('span', null, u.text), el('span', 'when', ago(u.at)));
         return s;
@@ -237,8 +239,6 @@
         const s = tint(el('span', 'item'), name), r = info[name] || {}, pet = petByRepo[name];
         s.append(repoLink(name, name, hidden));
         if (pet && pet.pet && !/^pet-program/.test(pet.pet)) s.append(el('span', 'pet', pet.pet));
-        const d = (r.description || (pet && pet.text) || '').replace(/^👉\s*\S+\s*[—-]\s*/, '');
-        if (d) s.append(el('span', null, d.length > 110 ? d.slice(0, 107).trimEnd() + '…' : d));
         s.append(el('span', 'when', count.get(name) + (count.get(name) === 1 ? ' change' : ' changes') + ' this week'));
         return s;
       }));
@@ -1624,8 +1624,17 @@
     // AI Discord Presence first, then the rest in the order they were made (Astra, 2026-10-29)
     const rankD = (r) => r.name === 'ai-discord-presence' ? -1 : IPO_ORDER.includes(r.name) ? 100 + IPO_ORDER.indexOf(r.name) : 0;
     $('discord-list').replaceChildren(...others.filter((r) => DISCORD.has(r.name)).sort((a, b) => rankD(a) - rankD(b)).map(extraCard));
-    $('web-list').replaceChildren(...others.filter((r) => !DISCORD.has(r.name)).map(extraCard));
-    for (const ch of document.querySelectorAll('.chapter')) ch.classList.toggle('empty', !!query && !ch.querySelector('.polaroid, .mini'));
+    // projects with no picture yet are listed by name under the Polaroids instead of as blank "still developing" ones
+    // (Astra, 2026-12-19: clean up the slop); every project still appears (2026-10-17)
+    const webCards = others.filter((r) => !DISCORD.has(r.name)).map((r) => [r, extraCard(r)]);
+    const ready = webCards.filter(([, c]) => !c.querySelector('.developing')), wip = webCards.filter(([, c]) => c.querySelector('.developing'));
+    $('web-list').replaceChildren(...ready.map(([, c]) => c));
+    const wipBox = $('web-wip');
+    if (wipBox) {
+      wipBox.hidden = !wip.length;
+      wipBox.replaceChildren(...(wip.length ? [el('span', 'wip-label', 'Also in the works:'), ...wip.map(([r]) => { const a = link(r.site || r.homepage || r.html_url || ('https://github.com/findastra/' + r.name), 'wip-link', nameOf(r.name)); return a; })] : []));
+    }
+    for (const ch of document.querySelectorAll('.chapter')) ch.classList.toggle('empty', !!query && !ch.querySelector('.polaroid, .mini, .wip-link'));
   }
   // each wall of Polaroids gets as many per row as fit near 250px wide, sized so a full row spans the wall exactly: its
   // first and last hang just off the paper, and a short last row sits in the middle (Astra, 2026-10-29). On a phone, or a
@@ -1740,7 +1749,7 @@
     });
   })();
   const shots = Object.values(IMG).filter((r) => r.screenshot || (r.pages || []).length || r.images.length).length;
-  const source = (live) => ($('project-source').textContent = [`${repos.length} public repos`, ...(window.PRIVATE_REPOS ? [`${window.PRIVATE_REPOS} private repos`] : []), `${WORLDS.length} worlds`, `${pets.filter(iconOf).length} pets`].join('\n'));
+  const source = (live) => ($('project-source') && ($('project-source').textContent = [`${repos.length} public repos`, ...(window.PRIVATE_REPOS ? [`${window.PRIVATE_REPOS} private repos`] : []), `${WORLDS.length} worlds`, `${pets.filter(iconOf).length} pets`].join('\n')));
   let liveRepos = false;
   const useRepos = (list, live) => {
     repos = list.filter((r) => r.name !== 'findastra.github.io'); byName = Object.fromEntries(repos.map((r) => [r.name, r]));
