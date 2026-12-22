@@ -53,7 +53,7 @@ window.WEEKLY_DIGEST = {
       title: 'Abliteration in 3D',
       tag: 'New this week · requested',
       pictures: [{ src: 'pictures/abliteration-in-3d-20261120.jpg', w: 1100, h: 764, alt: 'Abliteration in 3D: prompts as dots, harmful ones pink and harmless ones yellow, with the refusal direction drawn between them.' }],
-      links: [{ href: 'https://claude.ai/artifact/XDxbkoHwcW3eSzqm2QRsdn', label: 'Abliteration in 3D', note: 'opens on claude.ai, no account needed' }],
+      links: [{ href: 'https://findastra.github.io/heresiarch/', label: 'Abliteration in 3D', note: 'the public website (this edition first linked a Nov 20 copy on claude.ai)' }],
       text: [
         "How I'm making **Wisp**, the mind of my AI pet Astra Wisp: Qwen3.6-35B-A3B with its refusals removed by Heretic 2.1, on my own box, and allowed to act only through Iron Gates, my approval gate.",
         "Eight 3D charts you can spin, in learning order: prompts as dots, layer by layer, flattening the refusal direction, the experts, flavors of refusal, the methods, Heretic's search, and models compared. Every chart has a plain-words key, and there's a 28-term glossary."
