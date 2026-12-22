@@ -60,7 +60,7 @@ window.WEEKLY_DIGEST = {
       ],
       subs: [
         { title: 'Wisp', text: "Abliterated Qwen, from two Heretic runs (MPOA and ARA), on our own copies. The bar to beat is llmfan46's Qwen: refusals 83 → 10 at a KL divergence of 0.0015." },
-        { title: 'Iris', text: 'My own agent. A cognitive core (not an LLM) picks her goals, stock Gemma 4 26B-A4B tuned to my voice writes her words (not abliterated), and the Astral Plane connector is her body in VRChat, over OSC.' },
+        { title: 'Iris', text: "My own agent. A cognitive core (not an LLM) picks her goals, her words come from Wisp's own copy of the model, shared but under her own identity, with her own memories and permissions, and the Astral Plane connector is her body in VRChat, over OSC. (Changed Dec 21: this edition first gave her a stock model of her own.)" },
         { title: 'Why the gate', text: "A mind with no refusals is exactly the one that gets a gate: one memory store and one set of permissions per mind, and nothing it does lands without my OK." }
       ],
       note: "Said plainly: nothing has run on the box yet, the charts use made-up numbers in the right shape, and Iris hasn't walked in live VRChat yet."
