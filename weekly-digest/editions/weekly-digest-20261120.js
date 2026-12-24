@@ -53,14 +53,14 @@ window.WEEKLY_DIGEST = {
       title: 'Abliteration in 3D',
       tag: 'New this week · requested',
       pictures: [{ src: 'pictures/abliteration-in-3d-20261120.jpg', w: 1100, h: 764, alt: 'Abliteration in 3D: prompts as dots, harmful ones pink and harmless ones yellow, with the refusal direction drawn between them.' }],
-      links: [{ href: 'https://claude.ai/artifact/XDxbkoHwcW3eSzqm2QRsdn', label: 'Abliteration in 3D', note: 'opens on claude.ai, no account needed' }],
+      links: [{ href: 'https://findastra.github.io/heresiarch/', label: 'Abliteration in 3D', note: 'the public website (this edition first linked a Nov 20 copy on claude.ai)' }],
       text: [
         "How I'm making **Wisp**, the mind of my AI pet Astra Wisp: Qwen3.6-35B-A3B with its refusals removed by Heretic 2.1, on my own box, and allowed to act only through Iron Gates, my approval gate.",
         "Eight 3D charts you can spin, in learning order: prompts as dots, layer by layer, flattening the refusal direction, the experts, flavors of refusal, the methods, Heretic's search, and models compared. Every chart has a plain-words key, and there's a 28-term glossary."
       ],
       subs: [
         { title: 'Wisp', text: "Abliterated Qwen, from two Heretic runs (MPOA and ARA), on our own copies. The bar to beat is llmfan46's Qwen: refusals 83 → 10 at a KL divergence of 0.0015." },
-        { title: 'Iris', text: 'My own agent. A cognitive core (not an LLM) picks her goals, stock Gemma 4 26B-A4B tuned to my voice writes her words (not abliterated), and the Astral Plane connector is her body in VRChat, over OSC.' },
+        { title: 'Iris', text: "My own agent. A cognitive core (not an LLM) picks her goals, her words come from Wisp's own copy of the model, shared but under her own identity, with her own memories and permissions, and the Astral Plane connector is her body in VRChat, over OSC. (Changed Dec 21: this edition first gave her a stock model of her own.)" },
         { title: 'Why the gate', text: "A mind with no refusals is exactly the one that gets a gate: one memory store and one set of permissions per mind, and nothing it does lands without my OK." }
       ],
       note: "Said plainly: nothing has run on the box yet, the charts use made-up numbers in the right shape, and Iris hasn't walked in live VRChat yet."
