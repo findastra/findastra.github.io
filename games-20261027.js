@@ -1054,7 +1054,7 @@
    const labels={hair:AV_HAIR[avState.hairGroup][avState.hair][0],bangs:AV_BANGS[avState.bangs],hairColors:avState.hairColors[0],head:AV_HEAD[avState.head],body:AV_BODY[avState.body],fit:AV_FITS[avState.fit],fx:AV_FX[avState.fx],lashes:AV_LASHES[avState.lashes]};
    for(const [part,label] of Object.entries(labels))document.getElementById('lb-'+part).textContent=label;
    document.getElementById('labLashes').setAttribute('aria-pressed',String(avState.lashes!==3));
-   document.getElementById('labPalette').textContent='Hair colors: '+avState.hairColors[0]+' · '+avState.hairColors.slice(1).join(' / ');
+   document.getElementById('labPalette').textContent='';
    labSvg.setAttribute('aria-label',labels.hair+', '+labels.bangs+' bangs, '+labels.head+', '+labels.body+', '+labels.fx+', lashes '+labels.lashes.toLowerCase());
   }
   function avRandomHair(){
