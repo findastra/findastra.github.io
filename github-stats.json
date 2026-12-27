@@ -8,45 +8,10 @@
   "privateAsOf": "2026-10-29"
  },
  "contributions": {
-  "lastYear": 9316,
+  "lastYear": 9328,
   "streak": 32,
   "bestStreak": 50,
   "days": [
-   {
-    "date": "2025-12-21",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-12-22",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-12-23",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-12-24",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-12-25",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-12-26",
-    "count": 0,
-    "level": 0
-   },
-   {
-    "date": "2025-12-27",
-    "count": 0,
-    "level": 0
-   },
    {
     "date": "2025-12-28",
     "count": 0,
@@ -1864,8 +1829,13 @@
    },
    {
     "date": "2026-12-26",
-    "count": 4,
+    "count": 16,
     "level": 1
+   },
+   {
+    "date": "2026-12-27",
+    "count": 0,
+    "level": 0
    }
   ]
  }
